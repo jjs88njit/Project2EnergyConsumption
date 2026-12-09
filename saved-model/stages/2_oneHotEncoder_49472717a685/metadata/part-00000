@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.OneHotEncoderModel","timestamp":1796793662695,"sparkVersion":"3.5.8-amzn-0","uid":"oneHotEncoder_49472717a685","paramMap":{"inputCols":["BuildingTypeIdx","DayOfWeekIdx"],"dropLast":true,"outputCols":["BuildingTypeVec","DayOfWeekVec"]},"defaultParamMap":{"dropLast":true,"handleInvalid":"error","outputCol":"oneHotEncoder_49472717a685__output"}}

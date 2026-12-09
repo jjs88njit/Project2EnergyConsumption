@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.StringIndexerModel","timestamp":1796793661263,"sparkVersion":"3.5.8-amzn-0","uid":"strIdx_1b5dbab0d3ef","paramMap":{"inputCol":"Day of Week","handleInvalid":"error","outputCol":"DayOfWeekIdx"},"defaultParamMap":{"stringOrderType":"frequencyDesc","handleInvalid":"error","outputCol":"strIdx_1b5dbab0d3ef__output"}}
