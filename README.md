@@ -104,7 +104,7 @@ aws_session_token=<YOUR_SESSION_TOKEN>
 EOF
 chmod 600 ~/.aws/credentials
 
-export BUCKET_NAME="project2-jjs"
+export BUCKET_NAME="<BUCKET_NAME>"
 aws s3 mb s3://$BUCKET_NAME --region us-east-1
 
 aws s3 cp data/TrainingDataset.csv s3://$BUCKET_NAME/input/TrainingDataset.csv
@@ -143,9 +143,9 @@ spark-submit \
   --executor-memory 1536m \
   --class com.njit.cs643.TrainModel \
   ~/train-energy.jar \
-  s3://project2-jjs/input/TrainingDataset.csv \
-  s3://project2-jjs/input/ValidationDataset.csv \
-  s3://project2-jjs/output/saved-model
+  s3://<BUCKET_NAME>/input/TrainingDataset.csv \
+  s3://<BUCKET_NAME>/input/ValidationDataset.csv \
+  s3://<BUCKET_NAME>/output/saved-model
 ```
 
 ### 5.3 Inspect EMR Driver Logs & Model Selection Results
@@ -154,7 +154,7 @@ Retrieve the aggregated stdout logs from the ApplicationMaster container and con
 
 ```bash
 yarn logs -applicationId <APPLICATION_ID> -am 1 -log_files stdout | grep -v '\[gc'
-aws s3 ls s3://project2-jjs/output/saved-model/
+aws s3 ls s3://<BUCKET_NAME>/output/saved-model/
 ```
 
 **Verified 4-Node EMR Benchmark Results (8 Partitions, 800 Train / 200 Validation Rows):**
@@ -178,7 +178,7 @@ On the single Ubuntu EC2 instance, sync the trained model from S3 (or use `./sav
 ```bash
 cd ~/Project2EnergyConsumption
 rm -rf saved-model && mkdir -p saved-model
-aws s3 cp --recursive s3://project2-jjs/output/saved-model ./saved-model
+aws s3 cp --recursive s3://<BUCKET_NAME>/output/saved-model ./saved-model
 
 java -jar target/energy-prediction.jar $(pwd)/data/ValidationDataset.csv
 ```
